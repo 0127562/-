@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Фіксація проблем</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 700px;
+      margin: 0 auto 30px auto;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #007bff;
+      color: #ffffff;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    .entries {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .entry {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .entry p {
+      margin: 6px 0;
+    }
+
+    .entry a {
+      color: #007bff;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Форма фіксації проблем</h1>
+
+<form id="problemForm">
+  <label>Проблема:</label>
+  <textarea id="problem" required></textarea>
+
+  <label>Нік гравця:</label>
+  <input type="text" id="nickname" required>
+
+  <label>Вирішення:</label>
+  <textarea id="solution" required></textarea>
+
+  <label>Посилання на чат про проблему:</label>
+  <input type="url" id="chatLink" placeholder="https://">
+
+  <button type="submit">Зберегти</button>
+</form>
+
+<div class="entries" id="entries"></div>
+
+<script>
+  const form = document.getElementById("problemForm");
+  const entriesDiv = document.getElementById("entries");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const problem = document.getElementById("problem").value;
+    const nickname = document.getElementById("nickname").value;
+    const solution = document.getElementById("solution").value;
+    const chatLink = document.getElementById("chatLink").value;
+
+    // Вивід на сторінку
+    const entry = document.createElement("div");
+    entry.className = "entry";
+    entry.innerHTML = `
+      <p><strong>Проблема:</strong> ${problem}</p>
+      <p><strong>Нік гравця:</strong> ${nickname}</p>
+      <p><strong>Вирішення:</strong> ${solution}</p>
+      <p><strong>Чат:</strong> ${chatLink ? `<a href="${chatLink}" target="_blank">Перейти</a>` : "-"}</p>
+    `;
+    entriesDiv.prepend(entry);
+
+    // TXT-файл
+    const textData =
+`Проблема: ${problem}
+Нік гравця: ${nickname}
+Вирішення: ${solution}
+Посилання на чат: ${chatLink || "-"}
+
+--------------------------------
+`;
+
+    const blob = new Blob([textData], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "problem_log.txt";
+    a.click();
+
+    URL.revokeObjectURL(url);
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
