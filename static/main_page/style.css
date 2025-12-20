@@ -1,0 +1,103 @@
+/* foundament */
+html, body {
+    min-width: 100vh;
+    min-height: 100vh;
+    margin: 0 auto;
+}
+
+body{
+    background: #808080;
+}   
+
+/* panels */
+
+.panel_parent {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    gap: 0px;
+    min-height: 100vh;
+    height: 100vh;
+    background: #818181;
+}
+    
+.panel_top {
+    grid-column: span 7 / span 7;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px #000000 solid;
+}
+
+.settings-btn {
+    display: flex;
+    align-items: flex-end;
+    padding: 8px 16px;
+    border: none;
+    background: #00000000;
+    cursor: pointer;
+}
+
+.settings-btn img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+}
+
+.panel_settings {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background: #818181;
+    border: 2px solid #000000;
+    padding: 20px;
+    z-index: 100;
+    min-width: 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.panel_middle_left {
+    grid-column: span 1 / span 1;
+    grid-row: span 5 / span 5;
+    grid-row-start: 2;
+    border-right: 2px #000000 solid;
+}
+.filter_buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 2px #000000 solid;
+}
+
+.filter_buttons button {
+    border: 2px #000000 solid;
+    background: #00000000;
+    width: 220px;
+    height: 50px;
+    margin-top: 4px;
+    margin-bottom:4px;
+    cursor: pointer;
+}
+
+.panel_middle_right {
+    grid-column: span 6 / span 6;
+    grid-row: span 5 / span 5;
+    grid-column-start: 2;
+    grid-row-start: 2;
+}
+
+.panel_buttom {
+    grid-column: span 7 / span 7;
+    grid-row-start: 7;
+    border-top: 2px #000000 solid;
+
+}
+
+.links_buttom {
+    margin: 20px;
+    font-size: 20px;
+}
+
+.links_buttom a {
+    color: #000000;
+}

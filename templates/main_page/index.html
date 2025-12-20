@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="{{ url_for('static', filename='main_page/style.css') }}">
+        
+        <title>main_page</title>
+    </head>
+    <body>
+        <div class="panel_parent">
+            <div class="panel_top">
+                <h1>OPEN_FILES</h1>
+                <div style="position: relative;">
+                    <button class="settings-btn" id="settingsBtn">
+                        <img src="{{ url_for('static', filename='icons/menu-burger.svg') }}" alt="icon" class="icon">
+                    </button>
+                    <div class="panel_settings" id="panelSettings" style="display: none;">
+                        <h1>settings</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="panel_middle_left">
+                <div class="filter_buttons">
+                    <button class="filter_all"> all</button>
+                    <button class="filer_videos">videos</button>
+                    <button class="filter_images">images</button>
+                    <button class="filter_docs">docs</button>
+                    <button class="filter_audio">audio</button>
+                    <button class="filter_other">other</button>
+                </div>
+            </div>
+            <div class="panel_middle_right">3</div>
+            <div class="panel_buttom">
+                <div class="links_buttom">
+                    <a href="https://github.com/ar1ter/lkg_project" target="_blank">github</a>
+                </div>
+            </div>
+        </div>
+        <script src="{{ url_for('static', filename='main_page/script.js')}}"></script>
+    </body>
+</html>
